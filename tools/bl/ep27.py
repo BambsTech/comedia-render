@@ -68,6 +68,7 @@ def look_back(ch, deg=150):
 def shot_o01():
     """'Se você pega ônibus com bebê chorando': selfie close-up, Valdir pained, baby screaming right behind him."""
     bus_inside(); v, b, j, s, kid = bus_people(); face(v, DEADPAN)
+    hv = head(v); kid.location = hv + Vector((-0.38, 0.45, 0.05)); kid.rotation_euler = (1.3, 0, -0.5)
     h = head(v); camera(h + Vector((-0.15, -0.65, 0.12)), h + Vector((0.05, 0.4, -0.05)), lens=22, dof=0.7, fstop=4)
     render(OUT)
 
@@ -103,8 +104,8 @@ def shot_o05():
 def shot_o06():
     """'A viagem inteira!': B&W, the lit bus rolls past at night, outside."""
     night_street(); bb = bus(y=8, night_lights=True); mover(bb, (0, -6, 0))
-    light("AREA", (1.5, 2, 4), 3000, (1.0, 0.85, 0.6), target=(-2.6, 5, 1), size=4)
-    light("AREA", (-2.6, 5, 4.5), 400, (1, 1, 0.9), target=(-2.6, 5, 0), size=8)
+    light("AREA", (1.5, 2, 4), 250, (1.0, 0.85, 0.6), target=(-2.6, 5, 1), size=4)
+    light("AREA", (-2.6, 5, 4.5), 60, (1, 1, 0.9), target=(-2.6, 5, 0), size=8)
     camera((2.2, 1.0, 1.1), (-2.6, 5, 1.8), lens=24, dof=6, fstop=8)
     render(OUT)
 
@@ -119,6 +120,7 @@ def shot_o07():
 def shot_o08():
     """'Aí decide: a culpa é dos pais': colour back; over Valdir's bald head, Bruna + baby and Jefferson stare at him."""
     bus_inside(); v, b, j, s, kid = bus_people(); look_back(v, 170); face(j, SHOCK)
+    hb = head(b); kid.location = hb + Vector((0.05, -0.3, -0.38)); kid.rotation_euler = (1.4, 0, 3.0)
     h = head(v); camera(h + Vector((0.25, -0.35, 0.05)), head(b) + Vector((-0.2, 0, -0.15)), lens=26, dof=1.0, fstop=3.5)
     render(OUT)
 
@@ -200,8 +202,13 @@ def shot_o13():
     """'deita no berço': he swings a leg over the crib rail."""
     c = nursery()
     v = person("valdir", "Idle", 30, (c.x + 0.1, c.y - 0.55, 0), 0, shirt_rgb=GREEN27, fc=CREEPY)
-    aim_local(v, "mixamorig:RightUpLeg", (0.1, -0.9, -0.15)); aim_local(v, "mixamorig:RightLeg", (0.1, 0.2, -1))
-    aim_local(v, "mixamorig:LeftArm", (0.3, -0.5, -0.6)); bpy.context.view_layer.update()
+    p0 = v["root"].location.copy()
+    def climb(ch):
+        k = ease(min(1, FRAME / 24))
+        ch["root"].location = p0 + Vector((0, 0.35 * k, 0.12 * k))
+        aim_local(ch, "mixamorig:RightUpLeg", (0.1, -0.2 - 0.8 * k, -1 + 0.85 * k)); aim_local(ch, "mixamorig:RightLeg", (0.1, 0.2, -1))
+        aim_local(ch, "mixamorig:LeftArm", (0.3, -0.5, -0.6)); bpy.context.view_layer.update()
+    keep(v, climb)
     camera((1.6, -1.4, 1.3), (c.x, c.y - 0.3, 0.9), lens=26, dof=2.4, fstop=4)
     render(OUT)
 
@@ -229,5 +236,11 @@ def shot_o16():
     v = person("valdir", "Idle", 30, (c.x + 0.85, c.y, 0.62), rot=(-math.pi / 2, 0, math.pi / 2), shirt_rgb=GREEN27, fc={"eyeBlinkLeft": 1, "eyeBlinkRight": 1, "mouthPucker": 0.8})
     person("bruna", "Idle", 30, (c.x - 0.4, c.y - 0.75, 0), math.pi, shirt_rgb=PINK27)
     person("jefferson", "Idle", 30, (c.x + 0.4, c.y - 0.75, 0), math.pi, shirt_rgb=(0.9, 0.9, 0.88))
-    camera((1.9, -0.4, 2.35), (c.x - 0.3, c.y, 0.55), lens=26, dof=2.6, fstop=5)
+    rock = [o for o in bpy.data.objects if o.name.split(".")[0] in ("cribmat", "rail", "endp", "slat")] + [v["root"]]
+    base = {o.name: o.location.copy() for o in rock}
+    def upd(f, u):
+        dy = 0.07 * math.sin(2 * math.pi * 0.9 * f / 30)
+        for o in rock: o.location = base[o.name] + Vector((0, dy, 0))
+    globals()["UPDATE"] = upd
+    camera((1.35, -0.9, 2.2), (c.x - 0.3, c.y, 0.55), lens=26, dof=2.6, fstop=5)
     render(OUT)
