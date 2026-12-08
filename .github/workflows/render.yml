@@ -1,0 +1,61 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "Episode folder, e.g. ep26_elevador", required: true}
+      cuts: {description: "Cuts file", default: "CUTS_jonny.txt"}
+      samples: {description: "EEVEE samples (16 = final)", default: "16"}
+      res: {description: "Resolution % (75 = final)", default: "75"}
+      only: {description: "Only these shots, comma list (blank = all)", default: ""}
+env:
+  BLENDER: "4.5.17"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {shots: "${{ steps.s.outputs.shots }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "${{ inputs.episode }}\nci"}
+      - id: s
+        run: |
+          S=$(python3 ci/shots.py "${{ inputs.episode }}" "${{ inputs.cuts }}")
+          if [ -n "${{ inputs.only }}" ]; then S=$(echo "$S" | python3 -c "import json,sys;o='${{ inputs.only }}'.split(',');print(json.dumps([x for x in json.load(sys.stdin) if x['shot'] in o]))"); fi
+          echo "shots=$S" >> $GITHUB_OUTPUT
+  shot:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {include: "${{ fromJSON(needs.plan.outputs.shots) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: bc
+        with: {path: ~/blender, key: "blender-${{ env.BLENDER }}"}
+      - if: steps.bc.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender4.5/blender-$BLENDER-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+      - name: Render ${{ matrix.shot }}
+        env: {CB_ROOT: "${{ github.workspace }}", SAMPLES: "${{ inputs.samples }}"}
+        run: |
+          O=$PWD/out/${{ matrix.shot }}
+          xvfb-run -a -s "-screen 0 1920x1080x24" ~/blender/blender -b --python tools/bl/shot.py -- ${{ matrix.shot }} $O ${{ inputs.res }} ${{ matrix.n }} 2>&1 | tail -40
+          echo "frames: $(ls $O | wc -l)/${{ matrix.n }}"; test "$(ls $O | wc -l)" -ge 1
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.shot }}", path: out, retention-days: 2, compression-level: 0}
+  assemble:
+    needs: shot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "${{ inputs.episode }}\nci\nfonts"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: "${{ inputs.episode }}/bl_frames", merge-multiple: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: |
+          E=${{ inputs.episode }}; ci/assemble.sh $E ${{ inputs.cuts }} $PWD/out/${E}_HQ.mp4
+          ffmpeg -loglevel error -y -i out/${E}_HQ.mp4 -c:v libx264 -crf 24 -preset fast -c:a aac -b:a 128k out/${E}_phone.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "video", path: out/*.mp4, retention-days: 14}

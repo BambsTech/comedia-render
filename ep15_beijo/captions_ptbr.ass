@@ -1,0 +1,41 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginV
+Style: C,Arial Black,110,&H00FFFFFF,&H00000000,&H80000000,1,1,7,3,5,0
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.00,0:00:00.59,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}se {\c&H00D7FF&}você{\c&HFFFFFF&} vai
+Dialogue: 0,0:00:00.59,0:00:01.49,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}pro {\c&H00D7FF&}beijinho{\c&HFFFFFF&} e
+Dialogue: 0,0:00:01.49,0:00:02.26,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a pessoa {\c&H00D7FF&}estende{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.26,0:00:02.87,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a {\c&H00D7FF&}mão{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.87,0:00:03.75,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a {\c&H00D7FF&}maioria{\c&HFFFFFF&} das
+Dialogue: 0,0:00:03.75,0:00:04.80,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}pessoas {\c&H00D7FF&}transforma{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.80,0:00:05.80,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}num {\c&H00D7FF&}abraço{\c&HFFFFFF&} torto
+Dialogue: 0,0:00:05.80,0:00:06.74,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}isso{\c&HFFFFFF&} é um
+Dialogue: 0,0:00:06.74,0:00:07.36,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}erro{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.36,0:00:08.13,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}veja{\c&HFFFFFF&} bem
+Dialogue: 0,0:00:08.13,0:00:09.42,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a {\c&H00D7FF&}bochecha{\c&HFFFFFF&} viu
+Dialogue: 0,0:00:09.42,0:00:10.80,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}são {\c&H00D7FF&}três{\c&HFFFFFF&} passos
+Dialogue: 0,0:00:10.80,0:00:11.57,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}primeiro{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.57,0:00:12.45,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}termine o {\c&H00D7FF&}beijo{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.45,0:00:13.43,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}na {\c&H00D7FF&}mão{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.43,0:00:13.99,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}devagar{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.99,0:00:14.77,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}segundo{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.77,0:00:15.72,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}beije{\c&HFFFFFF&} todas as
+Dialogue: 0,0:00:15.72,0:00:16.42,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}mãos{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.42,0:00:17.43,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o {\c&H00D7FF&}porteiro{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.43,0:00:18.28,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o {\c&H00D7FF&}chefe{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.28,0:00:19.09,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o {\c&H00D7FF&}padre{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.09,0:00:19.89,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}terceiro{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.89,0:00:21.17,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}no {\c&H00D7FF&}casamento{\c&HFFFFFF&} dele
+Dialogue: 0,0:00:21.17,0:00:21.84,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}na {\c&H00D7FF&}fila{\c&HFFFFFF&} dos
+Dialogue: 0,0:00:21.84,0:00:22.77,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}cumprimentos{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.77,0:00:23.51,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}beije a {\c&H00D7FF&}mão{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.51,0:00:24.81,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}de cada {\c&H00D7FF&}convidado{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.81,0:00:25.60,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}ele{\c&HFFFFFF&} vai te
+Dialogue: 0,0:00:25.60,0:00:26.48,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}dar o {\c&H00D7FF&}rosto{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.48,0:00:27.88,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}porque{\c&HFFFFFF&}

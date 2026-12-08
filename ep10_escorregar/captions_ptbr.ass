@@ -1,0 +1,41 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginV
+Style: C,Arial Black,110,&H00FFFFFF,&H00000000,&H80000000,1,1,7,3,5,0
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.00,0:00:00.96,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}se você {\c&H00D7FF&}escorrega{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.96,0:00:01.40,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}na {\c&H00D7FF&}frente{\c&HFFFFFF&} de
+Dialogue: 0,0:00:01.40,0:00:01.94,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}alguém{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.94,0:00:02.96,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a {\c&H00D7FF&}maioria{\c&HFFFFFF&} das
+Dialogue: 0,0:00:02.96,0:00:03.86,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}pessoas {\c&H00D7FF&}transforma{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.86,0:00:04.74,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}numa {\c&H00D7FF&}dancinha{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.74,0:00:05.12,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}isso{\c&HFFFFFF&} é um
+Dialogue: 0,0:00:05.12,0:00:05.90,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}erro{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.90,0:00:06.58,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}veja{\c&HFFFFFF&} bem
+Dialogue: 0,0:00:06.58,0:00:07.46,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o {\c&H00D7FF&}piso{\c&HFFFFFF&} sabe
+Dialogue: 0,0:00:07.46,0:00:08.24,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o {\c&H00D7FF&}que{\c&HFFFFFF&} fez
+Dialogue: 0,0:00:08.24,0:00:09.62,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}são {\c&H00D7FF&}três{\c&HFFFFFF&} passos
+Dialogue: 0,0:00:09.62,0:00:10.22,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}primeiro{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.22,0:00:11.08,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}volte{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.08,0:00:11.70,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}escorregue{\c&HFFFFFF&} de
+Dialogue: 0,0:00:11.70,0:00:12.18,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}novo{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.18,0:00:13.16,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}encare{\c&HFFFFFF&} ele
+Dialogue: 0,0:00:13.16,0:00:13.92,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}segundo{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.92,0:00:15.14,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}fique{\c&HFFFFFF&} com ele
+Dialogue: 0,0:00:15.14,0:00:16.24,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o dia {\c&H00D7FF&}todo{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.24,0:00:17.20,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}durma{\c&HFFFFFF&} nele
+Dialogue: 0,0:00:17.20,0:00:18.74,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}sussurre{\c&HFFFFFF&} pra ele
+Dialogue: 0,0:00:18.74,0:00:19.56,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}terceiro{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.56,0:00:20.48,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}vem a {\c&H00D7FF&}faxineira{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.48,0:00:21.38,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}passa o {\c&H00D7FF&}rodo{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.38,0:00:22.52,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}siga a {\c&H00D7FF&}água{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.52,0:00:23.54,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}pro {\c&H00D7FF&}ralo{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.54,0:00:24.66,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}pro {\c&H00D7FF&}mar{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.66,0:00:25.14,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ele {\c&H00D7FF&}ainda{\c&HFFFFFF&} tá
+Dialogue: 0,0:00:25.14,0:00:25.80,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}lá {\c&H00D7FF&}embaixo{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.80,0:00:26.90,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}porque{\c&HFFFFFF&}

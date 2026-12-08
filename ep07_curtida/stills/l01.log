@@ -1,0 +1,14 @@
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Fra:1 Mem:86.93M (Peak 119.46M) | Time:00:01.33 | Rendering 1 / 64 samples
+Fra:1 Mem:87.01M (Peak 119.46M) | Time:00:01.52 | Rendering 25 / 64 samples
+Fra:1 Mem:87.01M (Peak 119.46M) | Time:00:01.63 | Rendering 50 / 64 samples
+Fra:1 Mem:87.07M (Peak 119.46M) | Time:00:01.70 | Rendering 64 / 64 samples
+Saved: '/Users/mattbamber/Work/comedia-br/ep07_curtida/stills/l01.png'
+Time: 00:01.83 (Saving: 00:00.12)
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+
+Blender quit

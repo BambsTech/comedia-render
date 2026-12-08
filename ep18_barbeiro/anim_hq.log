@@ -1,0 +1,20 @@
+r01 ok (100)
+r02 ok (42)
+r03 ok (44)
+r04 ok (18)
+r05 ok (43)
+r06 ok (50)
+r07 ok (55)
+r08 ok (65)
+r09 ok (60)
+r10 ok (56)
+r11 ok (50)
+r12 ok (74)
+r13 ok (28)
+r14 ok (62)
+r15 ok (20)
+[in#1 @ 0x13a725440] Error opening input: No such file or directory
+Error opening input file /Users/mattbamber/Work/comedia-br/ep18_barbeiro/audio/vo_temp_v1.mp3.
+Error opening input files: No such file or directory
+cut ep18_barbeiro Tue Dec  1 14:50:48 -03 2026
+-rw-r--r--@ 1 mattbamber  staff  14700131 Dec  1 14:52 EP18_HQ_jonny.mp4

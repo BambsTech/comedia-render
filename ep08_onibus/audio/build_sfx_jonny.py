@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/Users/mattbamber/Work/comedia-br/tools")
+from sfx import *
+tl=Timeline(26.8); tl.room(-50)
+tl.add(0.0,car_engine(1.8),-14); tl.add(1.62,whoosh(0.9),-8); tl.add(2.4,car_engine(0.8),-22)
+tl.add(3.0,hand_rub(0.4),-26); tl.add(5.7,pop(),-24)
+tl.bed(7.1,9.1,car_engine(2.0),-26)
+for c in (10.5,12.9,14.2,18.9): tl.add(c-0.3,whoosh(0.45),-17)
+for k in range(7): tl.add(13.0+k*0.17,step()[:2500],-26)
+tl.steps(14.2,18.9,0.3,-15); tl.bed(14.2,18.9,car_engine(4.7),-26)
+for t in (16.5,17.1,17.82): tl.add(t,pop(),-22)
+tl.bed(18.9,23.9,crowd_murmur(5.0,10),-24)
+tl.add(23.9,whoosh(0.3,up=False),-20); tl.add(23.95,glow_hum(1.5),-18)
+tl.write("sfx_jonny.wav",reverb=0.15); print("ok")

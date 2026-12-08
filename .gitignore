@@ -1,0 +1,4 @@
+out/
+bl_frames/
+*.mp4
+.DS_Store

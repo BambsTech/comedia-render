@@ -1,0 +1,21 @@
+q01 ok (75)
+q02 ok (90)
+q03 ok (32)
+q04 ok (35)
+q05 ok (48)
+q06 ok (32)
+q07 ok (50)
+q08 ok (41)
+q09 ok (48)
+q10 ok (40)
+q11 ok (29)
+q12 ok (52)
+q13 ok (58)
+q14 ok (63)
+q15 ok (51)
+q16 ok (24)
+[in#1 @ 0x13ff16b00] Error opening input: No such file or directory
+Error opening input file /Users/mattbamber/Work/comedia-br/ep17_pai/audio/vo_temp_v1.mp3.
+Error opening input files: No such file or directory
+cut ep17_pai Tue Dec  1 13:58:32 -03 2026
+-rw-r--r--@ 1 mattbamber  staff  12982715 Dec  1 13:59 EP17_HQ_jonny.mp4

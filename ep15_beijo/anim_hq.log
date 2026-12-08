@@ -1,0 +1,17 @@
+k01 ok (37)
+k02 ok (48)
+k03 ok (88)
+k04 ok (47)
+k05 ok (62)
+k06 ok (41)
+k07 ok (96)
+k08 ok (102)
+k09 ok (26)
+k10 ok (25)
+k11 ok (110)
+k12 ok (61)
+k13 ok (94)
+[in#1 @ 0x124305b10] Error opening input: No such file or directory
+Error opening input file /Users/mattbamber/Work/comedia-br/ep15_beijo/audio/vo_temp_v1.mp3.
+Error opening input files: No such file or directory
+cut ep15_beijo Tue Dec  1 11:31:16 -03 2026

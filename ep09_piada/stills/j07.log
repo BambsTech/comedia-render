@@ -1,0 +1,69 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+21:56:31 | INFO: Data are loaded, start creating Blender stuff
+21:56:31 | INFO: Blender create Mesh node base
+21:56:31 | INFO: Blender create Mesh node bob01
+21:56:31 | INFO: Blender create Mesh node eyebrow010
+21:56:31 | INFO: Blender create Mesh node eyelashes02
+21:56:31 | INFO: Blender create Mesh node high-poly
+21:56:31 | INFO: Blender create Mesh node male_casualsuit06
+21:56:31 | INFO: Blender create Mesh node shoes06
+21:56:31 | INFO: Blender create Mesh node teeth_base
+21:56:31 | INFO: Blender create Mesh node tongue01
+21:56:31 | INFO: glTF import finished in 0.27s
+FBX version: 7700
+21:56:32 | INFO: Data are loaded, start creating Blender stuff
+21:56:32 | INFO: Blender create Mesh node base
+21:56:32 | INFO: Blender create Mesh node eyebrow001
+21:56:32 | INFO: Blender create Mesh node eyelashes02
+21:56:32 | INFO: Blender create Mesh node high-poly
+21:56:32 | INFO: Blender create Mesh node male_casualsuit06
+21:56:32 | INFO: Blender create Mesh node shoes06
+21:56:32 | INFO: Blender create Mesh node short04
+21:56:32 | INFO: Blender create Mesh node teeth_base
+21:56:32 | INFO: Blender create Mesh node tongue01
+21:56:32 | INFO: glTF import finished in 0.18s
+21:56:32 | INFO: Data are loaded, start creating Blender stuff
+21:56:32 | INFO: Blender create Mesh node base
+21:56:32 | INFO: Blender create Mesh node eyebrow009
+21:56:32 | INFO: Blender create Mesh node eyelashes02
+21:56:32 | INFO: Blender create Mesh node high-poly
+21:56:32 | INFO: Blender create Mesh node male_casualsuit06
+21:56:32 | INFO: Blender create Mesh node ponytail01
+21:56:32 | INFO: Blender create Mesh node shoes06
+21:56:32 | INFO: Blender create Mesh node teeth_base
+21:56:32 | INFO: Blender create Mesh node tongue01
+21:56:32 | INFO: glTF import finished in 0.18s
+21:56:32 | INFO: Data are loaded, start creating Blender stuff
+21:56:32 | INFO: Blender create Mesh node base
+21:56:32 | INFO: Blender create Mesh node eyebrow003
+21:56:32 | INFO: Blender create Mesh node eyelashes02
+21:56:32 | INFO: Blender create Mesh node high-poly
+21:56:32 | INFO: Blender create Mesh node male_casualsuit06
+21:56:32 | INFO: Blender create Mesh node shoes06
+21:56:32 | INFO: Blender create Mesh node teeth_base
+21:56:32 | INFO: Blender create Mesh node tongue01
+21:56:32 | INFO: glTF import finished in 0.16s
+21:56:32 | INFO: Data are loaded, start creating Blender stuff
+21:56:32 | INFO: Blender create Mesh node base
+21:56:33 | INFO: Blender create Mesh node eyebrow006
+21:56:33 | INFO: Blender create Mesh node eyelashes02
+21:56:33 | INFO: Blender create Mesh node high-poly
+21:56:33 | INFO: Blender create Mesh node male_casualsuit06
+21:56:33 | INFO: Blender create Mesh node shoes06
+21:56:33 | INFO: Blender create Mesh node teeth_base
+21:56:33 | INFO: Blender create Mesh node tongue01
+21:56:33 | INFO: glTF import finished in 0.17s
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Fra:1 Mem:991.18M (Peak 1009.39M) | Time:00:05.35 | Rendering 1 / 64 samples
+Fra:1 Mem:991.26M (Peak 1009.39M) | Time:00:10.32 | Rendering 25 / 64 samples
+Fra:1 Mem:991.26M (Peak 1009.39M) | Time:00:12.04 | Rendering 50 / 64 samples
+Fra:1 Mem:991.26M (Peak 1009.39M) | Time:00:13.70 | Rendering 64 / 64 samples
+Saved: '/Users/mattbamber/Work/comedia-br/ep09_piada/stills/j07.png'
+Time: 00:16.27 (Saving: 00:01.28)
+
+FBX version: 7700
+
+Blender quit

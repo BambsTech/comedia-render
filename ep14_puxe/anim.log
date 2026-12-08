@@ -1,0 +1,17 @@
+i01 ok (60)
+i02 ok (48)
+i03 ok (117)
+i04 ok (35)
+i05 ok (85)
+i06 ok (39)
+i07 ok (82)
+i08 ok (39)
+i09 ok (96)
+i10 ok (58)
+i11 ok (82)
+i12 ok (87)
+i13 ok (63)
+[in#1 @ 0x14063c8d0] Error opening input: No such file or directory
+Error opening input file /Users/mattbamber/Work/comedia-br/ep14_puxe/audio/vo_temp_v1.mp3.
+Error opening input files: No such file or directory
+cut ep14_puxe Tue Dec  1 09:07:43 -03 2026

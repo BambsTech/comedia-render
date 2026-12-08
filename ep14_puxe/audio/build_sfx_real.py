@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0, "/Users/mattbamber/Work/comedia-br/tools")
+from sfx import *
+END = 29.74
+tl = Timeline(END)
+tl.bed(0.0, 16.85, real("street", 1.0, 17.0), -27)
+K = real("knock", 0.0, 0.6, fade=0.01)
+for t in (0.15, 0.55, 13.0, 13.35, 14.9, 15.2, 21.2, 27.8, 28.15, 28.6): tl.add(t, K, -13)
+tl.add(4.6, real("throat_clear", fade=0.02), -18)
+tl.add(6.0, real("doorbell", fade=0.02), -20)
+W = real("whoosh_fast", fade=0.01)
+for c in (8.65, 16.85, 22.0): tl.add(c - 0.5, W, -18)
+tl.bed(16.85, 20.05, real("clock_pendulum", 0.0, 3.3), -22)
+tl.add(20.1, real("cutlery", fade=0.01), -17)
+tl.bed(22.0, END, real("mall_crowd", 3.0, 8.0), -30)
+tl.add(22.1, real("bday_cheer", 0.0, 1.6), -24)
+tl.write("sfx_real.wav", reverb=0.0); print("ok")

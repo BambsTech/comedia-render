@@ -1,0 +1,27 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+22:24:10 | INFO: Data are loaded, start creating Blender stuff
+22:24:10 | INFO: Blender create Mesh node base
+22:24:11 | INFO: Blender create Mesh node eyebrow006
+22:24:11 | INFO: Blender create Mesh node eyelashes02
+22:24:11 | INFO: Blender create Mesh node high-poly
+22:24:11 | INFO: Blender create Mesh node male_casualsuit06
+22:24:11 | INFO: Blender create Mesh node shoes06
+22:24:11 | INFO: Blender create Mesh node teeth_base
+22:24:11 | INFO: Blender create Mesh node tongue01
+22:24:11 | INFO: glTF import finished in 0.70s
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+RNA_float_set: NodeSocket.default_value not found.
+Fra:1 Mem:304.50M (Peak 319.70M) | Time:00:02.53 | Rendering 1 / 64 samples
+Fra:1 Mem:304.58M (Peak 319.70M) | Time:00:02.98 | Rendering 25 / 64 samples
+Fra:1 Mem:304.58M (Peak 319.70M) | Time:00:03.40 | Rendering 50 / 64 samples
+Fra:1 Mem:304.65M (Peak 319.70M) | Time:00:03.58 | Rendering 64 / 64 samples
+Fra:1 Mem:272.53M (Peak 319.70M) | Time:00:03.73 | Compositing
+Saved: '/Users/mattbamber/Work/comedia-br/ep07_curtida/stills/l08.png'
+Time: 00:03.99 (Saving: 00:00.17)
+
+FBX version: 7700
+
+Blender quit

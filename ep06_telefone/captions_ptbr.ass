@@ -1,0 +1,43 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginV
+Style: C,Arial Black,110,&H00FFFFFF,&H00000000,&H80000000,1,1,7,3,5,0
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.00,0:00:01.26,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}se {\c&H00D7FF&}alguém{\c&HFFFFFF&} fala
+Dialogue: 0,0:00:01.26,0:00:01.82,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}e {\c&H00D7FF&}aí{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.82,0:00:02.68,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}tudo{\c&HFFFFFF&} bem?
+Dialogue: 0,0:00:02.68,0:00:03.74,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}e {\c&H00D7FF&}você{\c&HFFFFFF&} responde
+Dialogue: 0,0:00:03.74,0:00:04.32,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}mas a {\c&H00D7FF&}pessoa{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.32,0:00:05.54,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}estava no {\c&H00D7FF&}telefone{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.54,0:00:06.50,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a {\c&H00D7FF&}maioria{\c&HFFFFFF&} das
+Dialogue: 0,0:00:06.50,0:00:07.52,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}pessoas{\c&HFFFFFF&} finge
+Dialogue: 0,0:00:07.52,0:00:08.36,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}que{\c&HFFFFFF&} tu siu
+Dialogue: 0,0:00:08.36,0:00:08.98,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}isso{\c&HFFFFFF&} é um
+Dialogue: 0,0:00:08.98,0:00:09.70,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}erro{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.70,0:00:10.54,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}veja {\c&H00D7FF&}bem{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.54,0:00:11.20,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}você{\c&HFFFFFF&} já disse
+Dialogue: 0,0:00:11.20,0:00:12.94,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}tudo{\c&HFFFFFF&} e você
+Dialogue: 0,0:00:12.94,0:00:14.38,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}são {\c&H00D7FF&}três{\c&HFFFFFF&} passos
+Dialogue: 0,0:00:14.38,0:00:15.20,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}primeiro{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.20,0:00:16.42,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}termine a {\c&H00D7FF&}conversa{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.42,0:00:17.46,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}mais {\c&H00D7FF&}alto{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.46,0:00:18.42,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}segundo{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.42,0:00:19.18,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}siga{\c&HFFFFFF&} ele
+Dialogue: 0,0:00:19.18,0:00:19.98,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}responda {\c&H00D7FF&}tudo{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.98,0:00:20.26,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o {\c&H00D7FF&}que{\c&HFFFFFF&} ele
+Dialogue: 0,0:00:20.26,0:00:21.00,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}fala{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.00,0:00:21.84,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}terceiro{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.84,0:00:22.48,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}descubra{\c&HFFFFFF&} para
+Dialogue: 0,0:00:22.48,0:00:23.18,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}quem ele {\c&H00D7FF&}estava{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.18,0:00:23.98,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}ligando{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.98,0:00:24.76,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}vá até {\c&H00D7FF&}lá{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.76,0:00:25.90,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}pegue{\c&HFFFFFF&} o telefone
+Dialogue: 0,0:00:25.90,0:00:26.58,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}agora{\c&HFFFFFF&} ele está
+Dialogue: 0,0:00:26.58,0:00:27.28,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}falando com {\c&H00D7FF&}você{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.28,0:00:28.16,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}de {\c&H00D7FF&}verdade{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.16,0:00:29.30,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}porque{\c&HFFFFFF&}
