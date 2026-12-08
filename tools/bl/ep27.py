@@ -110,7 +110,7 @@ def shot_o04():
 
 def shot_o05():
     """'Sorri pro bebê!': B&W wide from the aisle; Valdir twisted round over his seat, waving at the baby, parents frozen."""
-    bus_inside(); v, b, j, s, kid = bus_people(); look_back(v); keep(v, wave_local); face(v, GRIN)
+    bus_inside(); v, b, j, s, kid = bus_people(); look_back(v); keep(v, wave_local); face(v, CREEPY)
     camera((-0.6, -1.2, 1.45), (0.6, 0.6, 1.05), lens=24, dof=1.8, fstop=5)
     render(OUT)
 
