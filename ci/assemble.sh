@@ -4,6 +4,7 @@ set -e; EP=$1; CUTS=$2; OUT=$3; cd "$EP"
 T=($(cat $CUTS)); L=$PWD/list.txt; : > $L
 for ((i=1;i<${#T[@]};i++)); do
   s=d$(printf %02d $i); N=$(python3 -c "print(round((${T[$i]}-${T[$((i-1))]})*30))")
+  [ -d bl_frames/$s ] || { echo "skip $s"; continue; }
   F=($(ls bl_frames/$s/*.png | sort)); for ((k=0;k<N;k++)); do j=$(( k < ${#F[@]} ? k : ${#F[@]}-1 ))
   echo "file '$PWD/${F[$j]}'" >> $L; echo "duration 0.0333333" >> $L; done
 done
