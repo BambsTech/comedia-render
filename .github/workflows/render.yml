@@ -61,7 +61,7 @@ jobs:
         with: {pattern: "frames-*", path: "${{ inputs.episode }}/bl_frames", merge-multiple: true}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: |
-          E=${{ inputs.episode }}; ci/assemble.sh $E ${{ inputs.cuts }} $PWD/out/${E}_HQ.mp4
+          mkdir -p out; E=${{ inputs.episode }}; ci/assemble.sh $E ${{ inputs.cuts }} $PWD/out/${E}_HQ.mp4
           ffmpeg -loglevel error -y -i out/${E}_HQ.mp4 -c:v libx264 -crf 24 -preset fast -c:a aac -b:a 128k out/${E}_phone.mp4
       - uses: actions/upload-artifact@v4
         with: {name: "video", path: out/*.mp4, retention-days: 14}
