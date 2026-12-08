@@ -1,0 +1,32 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginV
+Style: C,Arial Black,110,&H00FFFFFF,&H00000000,&H80000000,1,1,7,3,5,0
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.00,0:00:00.60,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}se {\c&H00D7FF&}você{\c&HFFFFFF&} pega
+Dialogue: 0,0:00:00.60,0:00:01.28,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}ônibus{\c&HFFFFFF&} com o
+Dialogue: 0,0:00:01.28,0:00:02.20,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}bebê{\c&HFFFFFF&} chorando
+Dialogue: 0,0:00:02.20,0:00:03.12,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a {\c&H00D7FF&}maioria{\c&HFFFFFF&} põe
+Dialogue: 0,0:00:03.12,0:00:03.90,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}o {\c&H00D7FF&}fone{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.90,0:00:04.76,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\fscx140\fscy140}{\c&H00D7FF&}ERRO{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.76,0:00:05.44,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}você é {\c&H00D7FF&}educado{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.44,0:00:06.28,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}demais{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.28,0:00:07.30,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}sorri{\c&HFFFFFF&} pro bebê
+Dialogue: 0,0:00:07.30,0:00:08.76,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a viagem {\c&H00D7FF&}inteira{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.76,0:00:10.30,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}quarenta{\c&HFFFFFF&} pontos
+Dialogue: 0,0:00:10.30,0:00:11.28,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}aí {\c&H00D7FF&}decide{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.28,0:00:11.72,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}a {\c&H00D7FF&}culpa{\c&HFFFFFF&} é
+Dialogue: 0,0:00:11.72,0:00:12.50,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}dos {\c&H00D7FF&}pais{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.50,0:00:13.38,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}quando{\c&HFFFFFF&} eles descem
+Dialogue: 0,0:00:13.38,0:00:14.80,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}você vai {\c&H00D7FF&}atrás{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.80,0:00:15.72,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}três{\c&HFFFFFF&} da manhã
+Dialogue: 0,0:00:15.72,0:00:16.90,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}entra no {\c&H00D7FF&}quarto{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.90,0:00:17.74,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}deita no {\c&H00D7FF&}berço{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.74,0:00:18.80,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}e {\c&H00D7FF&}chora{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.80,0:00:19.90,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}até te {\c&H00D7FF&}ninarem{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.90,0:00:20.80,C,{\pos(540,1050)\fscx70\fscy70\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H00D7FF&}porque{\c&HFFFFFF&}

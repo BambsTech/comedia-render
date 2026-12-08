@@ -46,7 +46,7 @@ def bus_people():
     b = seat_side("bruna", 0.75, 0.95, 0, rgb=PINK27, fc=SHOCK)
     j = seat_side("jefferson", 0.25, 0.95, 0, rgb=(0.9, 0.9, 0.88))
     s = seat_side("seu_jorge", -0.75, 0.3, 0, rgb=BLUE27)
-    hp = hands_mid(b); kid = baby((hp.x, hp.y - 0.08, hp.z + 0.22), 0); kid.scale = (1.4, 1.4, 1.4)
+    hb = head(b); kid = baby((hb.x + 0.28, hb.y - 0.12, hb.z - 0.3), 0); kid.rotation_euler = (1.2, 0, 0.4); kid.scale = (1.6, 1.6, 1.6)
     for x, y, n in ((-0.25, 0.3, "dona_cida"), (-0.75, 1.3, "jefferson"), (0.75, 2.0, "seu_jorge")):
         seat_side(n, x, y, 0, rgb=(0.5, 0.45, 0.6))
     return v, b, j, s, kid
@@ -103,6 +103,8 @@ def shot_o05():
 def shot_o06():
     """'A viagem inteira!': B&W, the lit bus rolls past at night, outside."""
     night_street(); bb = bus(y=8, night_lights=True); mover(bb, (0, -6, 0))
+    light("AREA", (1.5, 2, 4), 3000, (1.0, 0.85, 0.6), target=(-2.6, 5, 1), size=4)
+    light("AREA", (-2.6, 5, 4.5), 400, (1, 1, 0.9), target=(-2.6, 5, 0), size=8)
     camera((2.2, 1.0, 1.1), (-2.6, 5, 1.8), lens=24, dof=6, fstop=8)
     render(OUT)
 
@@ -181,7 +183,7 @@ def shot_o11():
     box("clock", (0.12, 0.22, 0.12), (-1.5, -0.3, 1.04), flat_mat("clockbody", (0.9, 0.2, 0.2), 0.4))
     bpy.ops.object.text_add(location=(-1.435, -0.38, 1.0), rotation=(math.pi / 2, 0, math.pi / 2)); t = bpy.context.object
     t.data.body = "03:00"; t.data.size = 0.06; t.data.materials.append(flat_mat("digits", (1, 0.2, 0.1), 0.3, emit=(1, 0.15, 0.05), strength=12))
-    v = person("valdir", "Idle", 30, (-2.15, -0.3, -0.25), -math.pi / 2, shirt_rgb=GREEN27, fc=CREEPY)
+    v = person("valdir", "Idle", 30, (-2.15, -0.3, -0.25), math.pi / 2, shirt_rgb=GREEN27, fc=CREEPY)
     camera((-0.9, -0.5, 1.15), (-1.7, -0.3, 1.25), lens=35, dof=0.6, fstop=2.8)
     render(OUT)
 
@@ -227,5 +229,5 @@ def shot_o16():
     v = person("valdir", "Idle", 30, (c.x + 0.85, c.y, 0.62), rot=(-math.pi / 2, 0, math.pi / 2), shirt_rgb=GREEN27, fc={"eyeBlinkLeft": 1, "eyeBlinkRight": 1, "mouthPucker": 0.8})
     person("bruna", "Idle", 30, (c.x - 0.4, c.y - 0.75, 0), math.pi, shirt_rgb=PINK27)
     person("jefferson", "Idle", 30, (c.x + 0.4, c.y - 0.75, 0), math.pi, shirt_rgb=(0.9, 0.9, 0.88))
-    camera((0.2, -2.3, 1.6), (c.x, c.y, 0.7), lens=28, dof=2.6, fstop=5)
+    camera((1.9, -0.4, 2.35), (c.x - 0.3, c.y, 0.55), lens=26, dof=2.6, fstop=5)
     render(OUT)
