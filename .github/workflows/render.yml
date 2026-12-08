@@ -7,6 +7,7 @@ on:
       samples: {description: "EEVEE samples (16 = final)", default: "16"}
       res: {description: "Resolution % (75 = final)", default: "75"}
       only: {description: "Only these shots, comma list (blank = all)", default: ""}
+      stills: {description: "Stills only (1 frame per shot, no video)", type: boolean, default: false}
 env:
   BLENDER: "4.5.17"
 jobs:
@@ -43,13 +44,15 @@ jobs:
       - name: Render ${{ matrix.shot }}
         env: {CB_ROOT: "${{ github.workspace }}", SAMPLES: "${{ inputs.samples }}"}
         run: |
-          O=$PWD/out/${{ matrix.shot }}
-          xvfb-run -a -s "-screen 0 1920x1080x24" ~/blender/blender -b --python tools/bl/shot.py -- ${{ matrix.shot }} $O ${{ inputs.res }} ${{ matrix.n }} 2>&1 | tail -40
-          echo "frames: $(ls $O | wc -l)/${{ matrix.n }}"; test "$(ls $O | wc -l)" -ge 1
+          O=$PWD/out/${{ matrix.shot }}; N=${{ matrix.n }}; [ "${{ inputs.stills }}" = "true" ] && N=1
+          xvfb-run -a -s "-screen 0 1920x1080x24" ~/blender/blender -b --python tools/bl/shot.py -- ${{ matrix.shot }} $O ${{ inputs.res }} $N 2>&1 | tail -40
+          echo "frames: $(ls $O | wc -l)/$N"
+          if grep -qx "${{ matrix.shot }}" "${{ inputs.episode }}/bw.txt" 2>/dev/null; then sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir -p /tmp/bw; ffmpeg -loglevel error -i $O/%04d.png -vf hue=s=0 /tmp/bw/%04d.png && mv /tmp/bw/*.png $O/; fi; test "$(ls $O | wc -l)" -ge 1
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ matrix.shot }}", path: out, retention-days: 2, compression-level: 0}
   assemble:
     needs: shot
+    if: ${{ !inputs.stills }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

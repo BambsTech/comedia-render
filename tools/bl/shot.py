@@ -751,6 +751,7 @@ exec(open(ROOT + "/tools/bl/ep23.py").read())
 exec(open(ROOT + "/tools/bl/ep24.py").read())
 exec(open(ROOT + "/tools/bl/ep25.py").read())
 exec(open(ROOT + "/tools/bl/ep26.py").read())
+exec(open(ROOT + "/tools/bl/ep27.py").read())
 SHOTS = {"grin": shot_grin, "bed": shot_bed, "s01": shot_grin, "s15": shot_bed}
-SHOTS.update({k[5:]: v for k, v in globals().items() if k.startswith(("shot_s", "shot_e", "shot_c", "shot_w", "shot_p", "shot_l", "shot_b", "shot_j", "shot_m", "shot_f", "shot_g", "shot_h", "shot_i", "shot_k", "shot_n", "shot_q", "shot_r", "shot_t", "shot_u", "shot_v", "shot_y", "shot_z", "shot_x", "shot_a", "shot_d"))})
+SHOTS.update({k[5:]: v for k, v in globals().items() if k.startswith(("shot_s", "shot_e", "shot_c", "shot_w", "shot_p", "shot_l", "shot_b", "shot_j", "shot_m", "shot_f", "shot_g", "shot_h", "shot_i", "shot_k", "shot_n", "shot_q", "shot_r", "shot_t", "shot_u", "shot_v", "shot_y", "shot_z", "shot_x", "shot_a", "shot_d", "shot_o"))})
 SHOTS[SHOT]()
