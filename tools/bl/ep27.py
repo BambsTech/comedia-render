@@ -24,38 +24,53 @@ def baby(loc, rot_z=0.0, crying=True):
 
 def bus_inside(rows=6):
     """Night city-bus interior: grey floor, beige walls, dark windows, yellow grab poles, two seat columns."""
-    night(-0.35, (2.5, 6, 0.3))
-    wall = flat_mat("buswall", (0.72, 0.64, 0.52), 0.6)
-    plane("busfloor", (2.6, 13), (0, 2, 0), mat=flat_mat("busfloor", (0.35, 0.33, 0.32), 0.7))
-    plane("busceil", (2.6, 13), (0, 2, 2.25), rot=(math.pi, 0, 0), mat=flat_mat("busceil", (0.85, 0.82, 0.76), 0.8))
+    night(-0.1, (2.5, 6, 0.3)); globals()["PUSH"] = 0.32
+    wall = flat_mat("buswall", (0.55, 0.45, 0.34), 0.6)
+    plane("busfloor", (2.6, 13), (0, 2, 0), mat=flat_mat("busfloor", (0.62, 0.56, 0.48), 0.7))
+    plane("busceil", (2.6, 13), (0, 2, 2.25), rot=(math.pi, 0, 0), mat=flat_mat("busceil", (0.7, 0.64, 0.56), 0.8))
     for sx in (-1, 1):
         box(f"buslow{sx}", (0.06, 13, 0.85), (sx * 1.3, 2, 0.42), wall)
         box(f"bushigh{sx}", (0.06, 13, 0.3), (sx * 1.3, 2, 2.1), wall)
-        box(f"buswin{sx}", (0.04, 13, 1.1), (sx * 1.31, 2, 1.4), flat_mat("buswin", (0.01, 0.02, 0.05), 0.05, emit=(0.02, 0.04, 0.12), strength=1))
+        box(f"buswin{sx}", (0.04, 13, 1.1), (sx * 1.31, 2, 1.4), flat_mat("buswin", (0.02, 0.02, 0.022), 0.05))
         for k in range(7):
             box("winpost", (0.08, 0.07, 1.1), (sx * 1.28, -4 + k * 2, 1.4), wall)
             box("pole", (0.035, 0.035, 2.25), (sx * 0.42, -4 + k * 2, 1.12), flat_mat("pole", (0.95, 0.78, 0.1), 0.35))
         box(f"rail{sx}", (0.035, 13, 0.035), (sx * 0.42, 2, 2.0), flat_mat("pole", (0.95, 0.78, 0.1), 0.35))
+        for k in range(12): box("strap", (0.03, 0.03, 0.32), (sx * 0.42, -4 + k * 1.0 + 0.5, 1.84), flat_mat("pole", (0.95, 0.78, 0.1), 0.35), rot=(0.15 * ((k % 3) - 1), 0, 0))
     for k in range(5):
-        light("AREA", (0, -4 + k * 3, 2.15), 120, (1.0, 0.93, 0.8), target=(0, -4 + k * 3, 0), size=1.2)
+        light("AREA", (0, -4 + k * 3, 2.15), 160, (1.0, 0.8, 0.55), target=(0, -4 + k * 3, 0), size=1.2)
 
 
 def bus_people():
     """Valdir front-right, parents+baby directly behind him, Seu Jorge across the aisle, extras."""
     v = seat_side("valdir", 0.75, 0.0, 0, rgb=GREEN27)
-    b = seat_side("bruna", 0.75, 0.95, 0, rgb=PINK27, fc=SHOCK)
-    j = seat_side("jefferson", 0.25, 0.95, 0, rgb=(0.9, 0.9, 0.88))
+    b = seat_side("bruna", 0.25, 0.95, 0, rgb=PINK27, fc=SHOCK)
+    j = seat_side("jefferson", 0.75, 0.95, 0, rgb=(0.9, 0.9, 0.88))
     s = seat_side("seu_jorge", -0.75, 0.3, 0, rgb=BLUE27)
-    hb = head(b); kid = baby((hb.x + 0.28, hb.y - 0.12, hb.z - 0.3), 0); kid.rotation_euler = (1.2, 0, 0.4); kid.scale = (1.6, 1.6, 1.6)
+    lap = hands_mid(b)
+    kid = person("jefferson", "SittingChair", 30, (lap.x, lap.y - 0.05, lap.z - 0.05), 0, down=False, shirt_rgb=(1.0, 0.93, 0.6), fc=CRY)
+    def tiny(ch):
+        ch["root"].scale = (0.4, 0.4, 0.4); ch["root"].location = Vector((lap.x, lap.y - 0.02, lap.z - 0.02)); bpy.context.view_layer.update()
+    keep(kid, tiny); tiny(kid)
     for x, y, n in ((-0.25, 0.3, "dona_cida"), (-0.75, 1.3, "jefferson"), (0.75, 2.0, "seu_jorge")):
         seat_side(n, x, y, 0, rgb=(0.5, 0.45, 0.6))
+    for cm in [m for m in bpy.data.materials if m.name.startswith("chairblue")]:
+        cm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.72, 0.62, 0.5, 1)
+    for o in [o for o in bpy.data.objects if o.name.startswith("chair") and o.type == "EMPTY"]:
+        hb_ = soft_box("hiback", (0.46, 0.06, 0.3), (0, 0.24, 0.92), cm, 0.03, 1) if (cm := bpy.data.materials.get("chairblue")) else None
+        if hb_: hb_.parent = o
     return v, b, j, s, kid
 
 
 def headphones(ch):
-    h = head(ch); m = flat_mat("phones", (0.05, 0.05, 0.06), 0.3)
-    for sx in (-1, 1): box("cup", (0.07, 0.11, 0.12), (h.x + sx * 0.115, h.y, h.z - 0.08), m)
-    box("band", (0.26, 0.05, 0.04), (h.x, h.y, h.z + 0.05), m)
+    for side, sx in (("Left", 1), ("Right", -1)):
+        aim_bone(ch, f"mixamorig:{side}Arm", (sx * 0.75, -0.2, 0.35)); aim_bone(ch, f"mixamorig:{side}ForeArm", (-sx * 0.85, -0.1, 0.25))
+    bpy.context.view_layer.update()
+    h = head(ch); m = flat_mat("phones", (0.03, 0.03, 0.035), 0.25)
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.09, depth=0.08, location=(h.x + sx * 0.13, h.y - 0.01, h.z - 0.1), rotation=(0, math.pi / 2, 0))
+        bpy.context.object.data.materials.append(m)
+    box("band", (0.28, 0.05, 0.05), (h.x, h.y + 0.01, h.z + 0.05), m)
 
 
 def look_back(ch, deg=150):
@@ -68,8 +83,7 @@ def look_back(ch, deg=150):
 def shot_o01():
     """'Se você pega ônibus com bebê chorando': selfie close-up, Valdir pained, baby screaming right behind him."""
     bus_inside(); v, b, j, s, kid = bus_people(); face(v, DEADPAN)
-    hv = head(v); kid.location = hv + Vector((-0.38, 0.45, 0.05)); kid.rotation_euler = (1.3, 0, -0.5)
-    h = head(v); camera(h + Vector((-0.15, -0.65, 0.12)), h + Vector((0.05, 0.4, -0.05)), lens=22, dof=0.7, fstop=4)
+    h = head(v); camera(h + Vector((0.05, -0.7, 0.1)), h + Vector((-0.3, 0.4, -0.05)), lens=20, dof=0.7, fstop=4)
     render(OUT)
 
 
@@ -120,8 +134,7 @@ def shot_o07():
 def shot_o08():
     """'Aí decide: a culpa é dos pais': colour back; over Valdir's bald head, Bruna + baby and Jefferson stare at him."""
     bus_inside(); v, b, j, s, kid = bus_people(); look_back(v, 170); face(j, SHOCK)
-    hb = head(b); kid.location = hb + Vector((0.05, -0.3, -0.38)); kid.rotation_euler = (1.4, 0, 3.0)
-    h = head(v); camera(h + Vector((0.25, -0.35, 0.05)), head(b) + Vector((-0.2, 0, -0.15)), lens=26, dof=1.0, fstop=3.5)
+    camera((1.2, -0.25, 1.38), head(b) + Vector((0, 0, -0.2)), lens=24, dof=1.0, fstop=3.5)
     render(OUT)
 
 

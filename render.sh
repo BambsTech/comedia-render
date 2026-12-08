@@ -7,4 +7,5 @@ rsync -a ~/Work/comedia-br/tools/bl/ tools/bl/
 git add -A && git commit -qm "render $EP" || true; git push -q
 gh workflow run render.yml -f episode=$EP -f cuts=$CUTS; sleep 8
 ID=$(gh run list -w render.yml -L1 --json databaseId -q '.[0].databaseId'); echo "run $ID"
-gh run watch $ID --exit-status >/dev/null && gh run download $ID -n video -D ~/Desktop/$EP-cloud && open ~/Desktop/$EP-cloud
+until gh run view $ID --json status -q .status 2>/dev/null | grep -q completed; do sleep 60; done
+gh run download $ID -n video -D ~/Desktop/$EP-cloud && open ~/Desktop/$EP-cloud
