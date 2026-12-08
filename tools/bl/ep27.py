@@ -46,7 +46,7 @@ def bus_people():
     b = seat_side("bruna", 0.75, 0.95, 0, rgb=PINK27, fc=SHOCK)
     j = seat_side("jefferson", 0.25, 0.95, 0, rgb=(0.9, 0.9, 0.88))
     s = seat_side("seu_jorge", -0.75, 0.3, 0, rgb=BLUE27)
-    hp = hands_mid(b); kid = baby((hp.x, hp.y - 0.05, hp.z + 0.1), 0)
+    hp = hands_mid(b); kid = baby((hp.x, hp.y - 0.08, hp.z + 0.22), 0); kid.scale = (1.4, 1.4, 1.4)
     for x, y, n in ((-0.25, 0.3, "dona_cida"), (-0.75, 1.3, "jefferson"), (0.75, 2.0, "seu_jorge")):
         seat_side(n, x, y, 0, rgb=(0.5, 0.45, 0.6))
     return v, b, j, s, kid
@@ -54,14 +54,14 @@ def bus_people():
 
 def headphones(ch):
     h = head(ch); m = flat_mat("phones", (0.05, 0.05, 0.06), 0.3)
-    for sx in (-1, 1): box("cup", (0.05, 0.09, 0.1), (h.x + sx * 0.1, h.y, h.z - 0.07), m)
-    box("band", (0.22, 0.04, 0.03), (h.x, h.y, h.z + 0.04), m)
+    for sx in (-1, 1): box("cup", (0.07, 0.11, 0.12), (h.x + sx * 0.115, h.y, h.z - 0.08), m)
+    box("band", (0.26, 0.05, 0.04), (h.x, h.y, h.z + 0.05), m)
 
 
 def look_back(ch, deg=150):
-    rot_bone(ch, "mixamorig:Spine2", (0, 0, 1), deg * 0.35)
-    rot_bone(ch, "mixamorig:Neck", (0, 0, 1), deg * 0.3)
-    rot_bone(ch, "mixamorig:Head", (0, 0, 1), deg * 0.35)
+    rot_bone(ch, "mixamorig:Spine2", (0, 1, 0), deg * 0.35)
+    rot_bone(ch, "mixamorig:Neck", (0, 1, 0), deg * 0.3)
+    rot_bone(ch, "mixamorig:Head", (0, 1, 0), deg * 0.35)
     bpy.context.view_layer.update()
 
 
@@ -103,7 +103,7 @@ def shot_o05():
 def shot_o06():
     """'A viagem inteira!': B&W, the lit bus rolls past at night, outside."""
     night_street(); bb = bus(y=8, night_lights=True); mover(bb, (0, -6, 0))
-    camera((-4.2, 1.0, 1.1), (-8.3, 4, 1.8), lens=24, dof=6, fstop=8)
+    camera((2.2, 1.0, 1.1), (-2.6, 5, 1.8), lens=24, dof=6, fstop=8)
     render(OUT)
 
 
@@ -155,11 +155,11 @@ def nursery(door_open=1.0, doorway_light=False):
     if doorway_light: light("AREA", (2.6, -0.9, 1.6), 400, (1.0, 0.8, 0.55), target=(0.5, -0.5, 1), size=1.2)
     wood = flat_mat("crib", (0.85, 0.7, 0.5), 0.5)
     cx, cy = 0.0, 1.05
-    soft_box("cribmat", (1.3, 0.7, 0.12), (cx, cy, 0.45), flat_mat("cribsheet", (0.96, 0.96, 0.98), 0.9), 0.04)
-    for sy in (-0.37, 0.37): box("rail", (1.4, 0.05, 0.05), (cx, cy + sy, 0.95), wood)
-    for sx in (-0.7, 0.7): box("endp", (0.06, 0.8, 0.95), (cx + sx, cy, 0.48), wood)
-    for k in range(13):
-        for sy in (-0.37, 0.37): box("slat", (0.03, 0.03, 0.55), (cx - 0.6 + k * 0.1, cy + sy, 0.68), wood)
+    soft_box("cribmat", (2.0, 0.7, 0.12), (cx, cy, 0.45), flat_mat("cribsheet", (0.96, 0.96, 0.98), 0.9), 0.04)
+    for sy in (-0.37, 0.37): box("rail", (2.1, 0.05, 0.05), (cx, cy + sy, 0.95), wood)
+    for sx in (-1.05, 1.05): box("endp", (0.06, 0.8, 0.95), (cx + sx, cy, 0.48), wood)
+    for k in range(20):
+        for sy in (-0.37, 0.37): box("slat", (0.03, 0.03, 0.55), (cx - 0.95 + k * 0.1, cy + sy, 0.68), wood)
     box("mobile_arm", (0.03, 0.03, 0.7), (cx, cy, 1.9), wood)
     for k, c in enumerate(((0.6, 0.3, 0.8), (0.3, 0.5, 0.9), (0.9, 0.6, 0.2))):
         a = k * 2.1; bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(cx + 0.2 * math.cos(a), cy + 0.2 * math.sin(a), 1.65))
@@ -172,11 +172,16 @@ def shot_o11():
     """'Três da manhã': alarm clock 03:00 on the windowsill; Valdir's face rises in the dark window behind it."""
     nursery()
     box("sill", (0.4, 1.2, 0.06), (-1.6, -0.3, 0.95), flat_mat("sill", (0.7, 0.55, 0.4), 0.6))
-    box("win", (0.02, 1.0, 1.0), (-1.79, -0.3, 1.5), flat_mat("nightwin", (0.02, 0.04, 0.15), 0.1, emit=(0.03, 0.06, 0.25), strength=1))
+    bpy.data.objects["wall_left"].hide_render = True
+    wm = tex_mat("plaster", "painted_plaster_wall", 0.6, tint=(0.55, 0.55, 0.9))
+    box("wl1", (0.1, 2.5, 2.6), (-1.85, -2.05, 1.3), wm); box("wl2", (0.1, 2.5, 2.6), (-1.85, 1.45, 1.3), wm)
+    box("wl3", (0.1, 1.0, 0.98), (-1.85, -0.3, 0.49), wm); box("wl4", (0.1, 1.0, 0.6), (-1.85, -0.3, 2.3), wm)
+    box("nightbg", (0.05, 6, 3), (-3.2, 0, 1.5), flat_mat("nightbg", (0.01, 0.02, 0.06), 0.9))
+    light("AREA", (-1.6, -0.3, 1.0), 25, (0.5, 0.6, 1.0), target=(-2.3, -0.3, 1.5), size=0.6)
     box("clock", (0.12, 0.22, 0.12), (-1.5, -0.3, 1.04), flat_mat("clockbody", (0.9, 0.2, 0.2), 0.4))
     bpy.ops.object.text_add(location=(-1.435, -0.38, 1.0), rotation=(math.pi / 2, 0, math.pi / 2)); t = bpy.context.object
     t.data.body = "03:00"; t.data.size = 0.06; t.data.materials.append(flat_mat("digits", (1, 0.2, 0.1), 0.3, emit=(1, 0.15, 0.05), strength=12))
-    v = person("valdir", "Idle", 30, (-2.25, -0.3, -0.35), -math.pi / 2, shirt_rgb=GREEN27, fc=CREEPY)
+    v = person("valdir", "Idle", 30, (-2.15, -0.3, -0.25), -math.pi / 2, shirt_rgb=GREEN27, fc=CREEPY)
     camera((-0.9, -0.5, 1.15), (-1.7, -0.3, 1.25), lens=35, dof=0.6, fstop=2.8)
     render(OUT)
 
@@ -202,7 +207,7 @@ def shot_o13():
 def shot_o14():
     """'e chora...': top-down into the crib, Valdir curled on the mattress, bawling."""
     c = nursery()
-    v = person("valdir", "Sleeping", 30, (c.x, c.y, 0.52), math.pi / 2, down=False, shirt_rgb=GREEN27, fc=CRY)
+    v = person("valdir", "Idle", 30, (c.x + 0.85, c.y, 0.62), rot=(-math.pi / 2, 0, math.pi / 2), shirt_rgb=GREEN27, fc=CRY)
     h = head(v); camera(h + Vector((0, -0.1, 1.5)), h + Vector((0, 0, 0)), lens=28, dof=1.5, fstop=4)
     render(OUT)
 
@@ -219,7 +224,7 @@ def shot_o15():
 def shot_o16():
     """'porque': parents rock the crib; Valdir asleep inside, sucking his thumb. Hard cut at the end (loop)."""
     c = nursery()
-    v = person("valdir", "Sleeping", 30, (c.x, c.y, 0.52), math.pi / 2, down=False, shirt_rgb=GREEN27, fc={"eyeBlinkLeft": 1, "eyeBlinkRight": 1, "mouthPucker": 0.8})
+    v = person("valdir", "Idle", 30, (c.x + 0.85, c.y, 0.62), rot=(-math.pi / 2, 0, math.pi / 2), shirt_rgb=GREEN27, fc={"eyeBlinkLeft": 1, "eyeBlinkRight": 1, "mouthPucker": 0.8})
     person("bruna", "Idle", 30, (c.x - 0.4, c.y - 0.75, 0), math.pi, shirt_rgb=PINK27)
     person("jefferson", "Idle", 30, (c.x + 0.4, c.y - 0.75, 0), math.pi, shirt_rgb=(0.9, 0.9, 0.88))
     camera((0.2, -2.3, 1.6), (c.x, c.y, 0.7), lens=28, dof=2.6, fstop=5)
