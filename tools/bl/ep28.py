@@ -49,8 +49,8 @@ def corn(ch, side="Left"):
 
 def kernel(ch, sparkle=False):
     """Yellow kernel stuck on the front teeth: placed at the mouth every frame."""
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0075, location=(0, 0, 0)); k = bpy.context.object
-    k.scale = (1.1, 0.7, 1.0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0052, location=(0, 0, 0)); k = bpy.context.object
+    k.scale = (1.0, 0.5, 1.25)
     k.data.materials.append(flat_mat("kernel", (1.0, 0.8, 0.1), 0.3, emit=(1, 0.8, 0.1), strength=3 if sparkle else 0.4))
     teeth = [o for o in ch["meshes"] if "teeth" in o.name.lower()]
     def stick(c):
@@ -177,7 +177,7 @@ def shot_mi09():
     box("lgseat", (1.0, 0.7, 0.08), (0, 2.0, 1.62), flat_mat("lgred", (0.9, 0.12, 0.1), 0.5))
     lg = person("jefferson", "SittingChair", 30, (0, 2.0, 0), 0, down=False, shirt_rgb=(0.9, 0.12, 0.1), fc=SHOCK); sit_at(lg, (0, 2.0, 1.68))
     v = valdir28((0.5, 1.0, 0), math.pi * 0.85)
-    camera((1.8, -0.6, 1.0), (0.2, 1.8, 1.6), lens=24, dof=2.5, fstop=5.6); render(OUT)
+    camera((1.7, 3.4, 1.25), (0.35, 1.2, 1.5), lens=24, dof=2.6, fstop=5.6); render(OUT)
 
 
 def shot_mi10():
@@ -213,8 +213,8 @@ def shot_mi12():
 def shot_mi13():
     """'Eles vão sorrir de volta. Com milho.': flash; whole family grins back, every one with a kernel."""
     beach(crowd=False); family(kernels=True); v = valdir28((0.3, 3.0, 0))
-    light("POINT", (0.3, 0.2, 1.5), 900, (1, 1, 1), size=0.2)
-    camera((0.3, -0.9, 1.4), (0.3, 3.0, 1.35), lens=34, dof=3.9, fstop=8); render(OUT)
+    light("POINT", (0.3, 0.2, 1.5), 120, (1, 1, 1), size=0.2)
+    camera((0.3, 1.5, 1.5), (0.3, 3.0, 1.45), lens=26, dof=1.6, fstop=5.6); render(OUT)
 
 
 def shot_mi14():
