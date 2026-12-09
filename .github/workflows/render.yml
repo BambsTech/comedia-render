@@ -7,6 +7,7 @@ on:
       samples: {description: "EEVEE samples (16 = final)", default: "16"}
       res: {description: "Resolution % (75 = final)", default: "75"}
       only: {description: "Only these shots, comma list (blank = all)", default: ""}
+      reuse_run: {description: "Run id to take frames from for shots NOT re-rendered (blank = none)", default: ""}
       stills: {description: "Stills only (1 frame per shot, no video)", type: boolean, default: false}
 env:
   BLENDER: "4.5.17"
@@ -54,11 +55,16 @@ jobs:
     needs: shot
     if: ${{ !inputs.stills }}
     runs-on: ubuntu-latest
+    permissions: {actions: read, contents: read}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "${{ inputs.episode }}\nci\nfonts"}
+      - if: inputs.reuse_run != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: "${{ inputs.episode }}/bl_frames", merge-multiple: true, run-id: "${{ inputs.reuse_run }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
-        with: {pattern: "frames-*", path: "${{ inputs.episode }}/bl_frames", merge-multiple: true}
+        with: {pattern: "frames-*", path: "${{ inputs.episode }}/new_frames"}
+      - run: for d in ${{ inputs.episode }}/new_frames/frames-*/*; do rm -rf ${{ inputs.episode }}/bl_frames/$(basename $d); mkdir -p ${{ inputs.episode }}/bl_frames; mv $d ${{ inputs.episode }}/bl_frames/; done
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: |
           mkdir -p out; E=${{ inputs.episode }}; ci/assemble.sh $E ${{ inputs.cuts }} $PWD/out/${E}_HQ.mp4
