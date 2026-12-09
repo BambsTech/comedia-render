@@ -48,33 +48,31 @@ def corn(ch, side="Left"):
 
 
 def kernel(ch, sparkle=False, n=7):
-    """A row of corn kernels wedged between the upper front teeth, each pinned to a real tooth vertex every frame."""
-    teeth = [o for o in ch["meshes"] if "teeth" in o.name.lower()]
-    ks = []
-    for q in range(n):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0042, segments=10, ring_count=6, location=(0, 0, 0)); k = bpy.context.object
-        k.scale = (0.85, 0.55, 1.15)
-        k.data.materials.append(flat_mat("kernel", (1.0, 0.78, 0.12), 0.35, emit=(1, 0.8, 0.15), strength=2.5 if sparkle else 0.25))
-        ks.append(k)
-    def stick(c):
-        if not teeth: return
-        dg = bpy.context.evaluated_depsgraph_get(); t = teeth[0].evaluated_get(dg); mw = t.matrix_world
-        rz = c["root"].rotation_euler.z
-        fwd = Vector((-math.sin(rz), -math.cos(rz), 0)); side = Vector((math.cos(rz), -math.sin(rz), 0))
-        pts = [mw @ v.co for v in t.data.vertices]
-        fr = max(p.dot(fwd) for p in pts)
-        front = [p for p in pts if p.dot(fwd) > fr - 0.006]
-        zc = sorted(p.z for p in front); zt = zc[int(len(zc) * 0.6)]
-        upper = [p for p in front if p.z >= zt] or front
-        cx = sum(p.dot(side) for p in upper) / len(upper)
-        for q, k in enumerate(ks):
-            off = (q - (n - 1) / 2) * 0.0072
-            best = min(upper, key=lambda p: abs(p.dot(side) - cx - off))
-            k.location = best + fwd * 0.003 + Vector((0, 0, -0.002 + 0.0015 * ((q * 7) % 3 - 1)))
-            k.rotation_euler = (0.2 * ((q % 3) - 1), 0, 0.3 * ((q % 2) * 2 - 1))
-        bpy.context.view_layer.update()
-    globals().setdefault("KERNELS", []).append((ch, stick)); stick(ch)
-    return ks
+    """Corn stuck IN the teeth: paint yellow kernel chunks into the teeth material itself (moves/hides with the mouth)."""
+    for o in ch["meshes"]:
+        if "teeth" not in o.name.lower(): continue
+        for m in o.data.materials:
+            if not (m and m.use_nodes) or m.get("corn"): continue
+            m["corn"] = 1; nt = m.node_tree; p = nt.nodes.get("Principled BSDF")
+            if not p: continue
+            src = p.inputs["Base Color"].links[0].from_socket if p.inputs["Base Color"].links else None
+            tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 140
+            nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+            no = nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 45; nt.links.new(tc.outputs["Object"], no.inputs["Vector"])
+            a = nt.nodes.new("ShaderNodeMath"); a.operation = "LESS_THAN"; a.inputs[1].default_value = 0.42
+            nt.links.new(vo.outputs["Distance"], a.inputs[0])
+            b = nt.nodes.new("ShaderNodeMath"); b.operation = "GREATER_THAN"; b.inputs[1].default_value = 0.47
+            nt.links.new(no.outputs["Fac"], b.inputs[0])
+            mm = nt.nodes.new("ShaderNodeMath"); mm.operation = "MULTIPLY"; nt.links.new(a.outputs[0], mm.inputs[0]); nt.links.new(b.outputs[0], mm.inputs[1])
+            mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; nt.links.new(mm.outputs[0], mix.inputs["Factor"])
+            if src: nt.links.new(src, mix.inputs[6])
+            else: mix.inputs[6].default_value = p.inputs["Base Color"].default_value
+            mix.inputs[7].default_value = (1.0, 0.72, 0.08, 1)
+            nt.links.new(mix.outputs[2], p.inputs["Base Color"])
+            if sparkle:
+                p.inputs["Emission Color"].default_value = (1, 0.8, 0.2, 1)
+                nt.links.new(mm.outputs[0], p.inputs["Emission Strength"])
+    return []
 
 
 def valdir28(loc=(0, 0, 0), rot=0.0, anim="Idle", frame=30, fc=None, walk=False, sparkle=False, glow=False):
@@ -212,7 +210,7 @@ def shot_mi11():
 
 def family(kernels=False, y=3.0):
     fam = []
-    for i, (n, x, rgb) in enumerate((("jefferson", -0.9, (0.2, 0.5, 0.9)), ("bruna", -0.3, (0.95, 0.45, 0.7)), ("dona_cida", 0.9, (1, 0.8, 0.1)), ("seu_jorge", 1.5, (0.15, 0.7, 0.4)))):
+    for i, (n, x, rgb) in enumerate((("jefferson", -0.6, (0.2, 0.5, 0.9)), ("bruna", -0.15, (0.95, 0.45, 0.7)), ("dona_cida", 0.75, (1, 0.8, 0.1)), ("seu_jorge", 1.2, (0.15, 0.7, 0.4)))):
         c = person(n, "Idle", 30, (x, y, 0), 0, shirt_rgb=rgb, fc=GRIN)
         if kernels: kernel(c); glow_eyes(c, 30)
         fam.append(c)
@@ -229,7 +227,7 @@ def shot_mi13():
     """'Eles vão sorrir de volta. Com milho.': flash; whole family grins back, every one with a kernel."""
     beach(crowd=False); family(kernels=True); v = valdir28((0.3, 3.0, 0), glow=True); globals()["PUSH"] = 0.35
     light("POINT", (0.3, 0.2, 1.5), 120, (1, 1, 1), size=0.2)
-    camera((0.3, 0.9, 1.62), (0.3, 3.0, 1.6), lens=30, dof=2.1, fstop=5.6); render(OUT)
+    camera((0.3, 0.2, 1.62), (0.3, 3.0, 1.55), lens=34, dof=2.8, fstop=5.6); render(OUT)
 
 
 def shot_mi14():
