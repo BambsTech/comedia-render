@@ -47,29 +47,41 @@ def corn(ch, side="Left"):
     return c
 
 
-def kernel(ch, sparkle=False):
-    """Yellow kernel stuck on the front teeth: placed at the mouth every frame."""
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0052, location=(0, 0, 0)); k = bpy.context.object
-    k.scale = (1.0, 0.5, 1.25)
-    k.data.materials.append(flat_mat("kernel", (1.0, 0.8, 0.1), 0.3, emit=(1, 0.8, 0.1), strength=3 if sparkle else 0.4))
+def kernel(ch, sparkle=False, n=7):
+    """A row of corn kernels wedged between the upper front teeth, each pinned to a real tooth vertex every frame."""
     teeth = [o for o in ch["meshes"] if "teeth" in o.name.lower()]
+    ks = []
+    for q in range(n):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0042, segments=10, ring_count=6, location=(0, 0, 0)); k = bpy.context.object
+        k.scale = (0.85, 0.55, 1.15)
+        k.data.materials.append(flat_mat("kernel", (1.0, 0.78, 0.12), 0.35, emit=(1, 0.8, 0.15), strength=2.5 if sparkle else 0.25))
+        ks.append(k)
     def stick(c):
         if not teeth: return
         dg = bpy.context.evaluated_depsgraph_get(); t = teeth[0].evaluated_get(dg); mw = t.matrix_world
+        rz = c["root"].rotation_euler.z
+        fwd = Vector((-math.sin(rz), -math.cos(rz), 0)); side = Vector((math.cos(rz), -math.sin(rz), 0))
         pts = [mw @ v.co for v in t.data.vertices]
-        fwd = -Vector((math.sin(c["root"].rotation_euler.z), math.cos(c["root"].rotation_euler.z), 0)) * -1
-        fwd = Vector((-math.sin(c["root"].rotation_euler.z), -math.cos(c["root"].rotation_euler.z), 0))
-        front = max(pts, key=lambda p: p.dot(fwd))
-        top = sorted([p for p in pts if (p - front).dot(fwd) > -0.012], key=lambda p: -p.z)
-        u = top[len(top) // 4] if top else front
-        k.location = u + fwd * 0.004 + Vector((0.006, 0, -0.004)); bpy.context.view_layer.update()
+        fr = max(p.dot(fwd) for p in pts)
+        front = [p for p in pts if p.dot(fwd) > fr - 0.006]
+        zc = sorted(p.z for p in front); zt = zc[int(len(zc) * 0.6)]
+        upper = [p for p in front if p.z >= zt] or front
+        cx = sum(p.dot(side) for p in upper) / len(upper)
+        for q, k in enumerate(ks):
+            off = (q - (n - 1) / 2) * 0.0072
+            best = min(upper, key=lambda p: abs(p.dot(side) - cx - off))
+            k.location = best + fwd * 0.003 + Vector((0, 0, -0.002 + 0.0015 * ((q * 7) % 3 - 1)))
+            k.rotation_euler = (0.2 * ((q % 3) - 1), 0, 0.3 * ((q % 2) * 2 - 1))
+        bpy.context.view_layer.update()
     globals().setdefault("KERNELS", []).append((ch, stick)); stick(ch)
-    return k
+    return ks
 
 
-def valdir28(loc=(0, 0, 0), rot=0.0, anim="Idle", frame=30, fc=None, walk=False, sparkle=False):
+def valdir28(loc=(0, 0, 0), rot=0.0, anim="Idle", frame=30, fc=None, walk=False, sparkle=False, glow=False):
     v = walker("valdir_praia", frame, loc, rot, fc=fc or GRIN) if walk else person("valdir_praia", anim, frame, loc, rot, down=False, fc=fc or GRIN)
     sunga(v); corn(v); kernel(v, sparkle)
+    if glow: glow_eyes(v, 45)
+    if walk: globals()["WADDLE"] = 17.0; globals()["NARROW"] = -13.0   # Eugene's side-to-side wobble
     def gag(c):
         strut_lock(c)
         for ch_, fn in KERNELS: fn(ch_)
@@ -96,6 +108,8 @@ def beach(crowd=True):
         people = [("bruna", -2.6, 5.5), ("jefferson", 2.4, 6.0), ("dona_cida", -4.5, 8), ("seu_jorge", 4.2, 9), ("bruna", 1.2, 11), ("jefferson", -1.5, 12.5)]
         for i, (n, x, y) in enumerate(people):
             person(n, "Idle", 20 + i * 7, (x, y, 0), rnd.uniform(-0.6, 0.6), shirt_rgb=cols[i % 5])
+        walker("jefferson", 5, (-5.5, 7.5, 0), -math.pi / 2, rgb=(1.0, 0.8, 0.1))
+        walker("bruna", 15, (5.0, 9.5, 0), math.pi / 2, rgb=(0.1, 0.5, 0.9))
 
 
 def milho_cart(loc, rot=0.0):
@@ -132,23 +146,23 @@ def shot_mi01():
 
 def shot_mi02():
     """'e fica milho no dente': close-up, giant grin, kernel on the front tooth."""
-    beach(); v = valdir28((0, 0, 0)); close(v); render(OUT)
+    beach(); v = valdir28((0, 0, 0)); globals()["PUSH"] = 0.25; close(v); render(OUT)
 
 
 def shot_mi03():
     """'a maioria passa a língua escondido': close-up, lips closed, tongue bulge, eyes darting."""
     beach(); v = valdir28((0, 0, 0), fc={"mouthRollUpper": 0.6, "mouthPucker": 0.3, "cheekPuff": 0.35, "eyeLookOutLeft": 0.9, "eyeLookInRight": 0.9})
-    close(v, 0.5); render(OUT)
+    globals()["PUSH"] = 0.2; close(v, 0.5); render(OUT)
 
 
 def shot_mi04():
     """'ERRO!': hard push, frozen grin straight to lens."""
-    beach(); v = valdir28((0, 0, 0)); globals()["PUSH"] = 0.35; close(v, 0.35, 45); render(OUT)
+    beach(); v = valdir28((0, 0, 0), glow=True); globals()["PUSH"] = 0.45; close(v, 0.42, 45); render(OUT)
 
 
 def shot_mi05():
     """'Veja bem: sorriso não tem volta': medium, the kernel sparkles."""
-    beach(); v = valdir28((0, 0, 0), sparkle=True); front(v, 1.5, 1.4, 32); render(OUT)
+    beach(); v = valdir28((0, 0, 0), sparkle=True); globals()["PUSH"] = 0.3; front(v, 1.5, 1.4, 32); render(OUT)
 
 
 def shot_mi06():
@@ -159,15 +173,15 @@ def shot_mi06():
 
 def shot_mi07():
     """'Primeiro: sorria. Mais!': push into the grin, faster."""
-    beach(); v = valdir28((0, 0, 0)); globals()["PUSH"] = 0.45; close(v, 0.7, 35); render(OUT)
+    beach(); v = valdir28((0, 0, 0), glow=True); globals()["PUSH"] = 0.5; close(v, 0.75, 35); render(OUT)
 
 
 def shot_mi08():
-    """'Segundo: siga o milheiro. Sorrindo!': milheiro pulls the cart along the sand, Valdir struts right behind, grin locked."""
-    beach(); cart = milho_cart((-0.2, 1.0, 0), 0); mover(cart, (0, -0.9, 0))
-    walker("seu_jorge", 0, (-0.2, 0.2, 0), 0, rgb=(1, 1, 1))
-    v = valdir28((0.1, 2.3, 0), walk=True)
-    globals()["CAMVEL"] = (0, -0.9, 0); camera((1.6, -2.6, 1.3), (0, 1.4, 1.1), lens=28, dof=3.5, fstop=5.6); render(OUT)
+    """'Segundo: siga o milheiro. Sorrindo!': milheiro pulls the cart toward camera, Valdir wobbles right behind him grinning, eyes lit."""
+    beach(); cart = milho_cart((-0.35, 1.6, 0), 0); mover(cart, (0, -0.9, 0))
+    walker("seu_jorge", 0, (-0.35, 0.75, 0), 0, rgb=(1, 1, 1), fc=SHOCK)
+    v = valdir28((0.45, 2.1, 0), walk=True, glow=True)
+    globals()["CAMVEL"] = (0, -0.9, 0); camera((0.9, -1.6, 1.35), (0.1, 1.6, 1.25), lens=30, dof=3.6, fstop=5.6); render(OUT)
 
 
 def shot_mi09():
@@ -176,8 +190,9 @@ def shot_mi09():
     for sx in (-0.4, 0.4): box("lgleg", (0.08, 0.08, 1.6), (sx, 2.0, 0.8), flat_mat("lgwood", (0.95, 0.95, 0.95), 0.5))
     box("lgseat", (1.0, 0.7, 0.08), (0, 2.0, 1.62), flat_mat("lgred", (0.9, 0.12, 0.1), 0.5))
     lg = person("jefferson", "SittingChair", 30, (0, 2.0, 0), 0, down=False, shirt_rgb=(0.9, 0.12, 0.1), fc=SHOCK); sit_at(lg, (0, 2.0, 1.68))
-    v = valdir28((0.5, 1.0, 0), math.pi * 0.85)
-    camera((1.7, 3.4, 1.25), (0.35, 1.2, 1.5), lens=24, dof=2.6, fstop=5.6); render(OUT)
+    keep(lg, lambda c: rot_bone(c, "mixamorig:Spine", (1, 0, 0), -14))
+    v = valdir28((0.5, 1.15, 0), math.pi * 0.85, glow=True); globals()["PUSH"] = 0.3
+    camera((1.4, 3.0, 1.2), (0.3, 1.3, 1.55), lens=26, dof=2.1, fstop=5.6); render(OUT)
 
 
 def shot_mi10():
@@ -185,13 +200,13 @@ def shot_mi10():
     beach()
     p = person("dona_cida", "Idle", 30, (-0.35, 1.2, 0), 0.3, shirt_rgb=(1, 1, 1), fc=SHOCK)
     box("cooler", (0.5, 0.35, 0.4), (-0.75, 1.0, 0.75), flat_mat("cooler", (0.97, 0.97, 0.97), 0.4))
-    v = valdir28((0.3, 0.75, 0), -0.6)
+    v = valdir28((0.3, 0.75, 0), -0.6, glow=True); globals()["PUSH"] = 0.3
     camera((1.5, -1.1, 1.45), (-0.1, 1.0, 1.45), lens=28, dof=2.0, fstop=4); render(OUT)
 
 
 def shot_mi11():
     """'Pro mar!': from the sea looking back: Valdir alone at the waterline grinning at the waves, crowd behind."""
-    beach(); v = valdir28((0, 20.8, 0), math.pi)
+    beach(); v = valdir28((0, 20.8, 0), math.pi, glow=True); globals()["PUSH"] = 0.3
     hp = bone_world(v, "mixamorig:Hips"); camera((0.1, 23.5, 1.0), (0, 20.8, 1.35), lens=30, dof=2.7, fstop=5.6); render(OUT)
 
 
@@ -199,22 +214,22 @@ def family(kernels=False, y=3.0):
     fam = []
     for i, (n, x, rgb) in enumerate((("jefferson", -0.9, (0.2, 0.5, 0.9)), ("bruna", -0.3, (0.95, 0.45, 0.7)), ("dona_cida", 0.9, (1, 0.8, 0.1)), ("seu_jorge", 1.5, (0.15, 0.7, 0.4)))):
         c = person(n, "Idle", 30, (x, y, 0), 0, shirt_rgb=rgb, fc=GRIN)
-        if kernels: kernel(c)
+        if kernels: kernel(c); glow_eyes(c, 30)
         fam.append(c)
     return fam
 
 
 def shot_mi12():
     """'Terceiro: entre na foto de família. No meio!': photographer POV; Valdir struts into the gap in the middle, grin + kernel."""
-    beach(crowd=False); family(); v = valdir28((0.3, 4.6, 0), walk=True)
+    beach(crowd=False); family(); v = valdir28((0.3, 4.6, 0), walk=True, glow=True)
     camera((0.3, -1.2, 1.35), (0.3, 3.0, 1.3), lens=30, dof=4.2, fstop=8); render(OUT)
 
 
 def shot_mi13():
     """'Eles vão sorrir de volta. Com milho.': flash; whole family grins back, every one with a kernel."""
-    beach(crowd=False); family(kernels=True); v = valdir28((0.3, 3.0, 0))
+    beach(crowd=False); family(kernels=True); v = valdir28((0.3, 3.0, 0), glow=True); globals()["PUSH"] = 0.35
     light("POINT", (0.3, 0.2, 1.5), 120, (1, 1, 1), size=0.2)
-    camera((0.3, 1.5, 1.5), (0.3, 3.0, 1.45), lens=26, dof=1.6, fstop=5.6); render(OUT)
+    camera((0.3, 0.9, 1.62), (0.3, 3.0, 1.6), lens=30, dof=2.1, fstop=5.6); render(OUT)
 
 
 def shot_mi14():
