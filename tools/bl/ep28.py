@@ -82,7 +82,7 @@ def valdir28(loc=(0, 0, 0), rot=0.0, anim="Idle", frame=30, fc=None, walk=False,
     if walk: globals()["WADDLE"] = 17.0; globals()["NARROW"] = -13.0   # Eugene's side-to-side wobble
     def gag(c):
         strut_lock(c)
-        for ch_, fn in KERNELS: fn(ch_)
+        for ch_, fn in globals().get("KERNELS", []): fn(ch_)
     keep(v, gag); gag(v)
     return v
 
